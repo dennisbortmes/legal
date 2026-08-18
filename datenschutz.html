@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung – Dennis Bortmes</title>
+    <link rel="alternate" hreflang="en" href="privacy.html">
+    <link rel="alternate" hreflang="de" href="datenschutz.html">
+    <style>
+        :root {
+            color-scheme: light dark;
+
+            --bg-1: #FDFDFE;
+            --bg-2: #F2F3F6;
+            --bg-3: #ECEEF2;
+            --text-primary: #131417;
+            --text-secondary: rgba(19, 20, 23, 0.55);
+            --text-tertiary: rgba(19, 20, 23, 0.40);
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.90);
+            --glass-shadow: rgba(30, 40, 60, 0.09);
+            --glow: rgba(255, 255, 255, 0.55);
+            --hairline: rgba(19, 20, 23, 0.10);
+            --card-radius: 22px;
+            --link: #0E9F76;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-1: #101114;
+                --bg-2: #0A0B0D;
+                --bg-3: #08090B;
+                --text-primary: #F4F4F5;
+                --text-secondary: rgba(255, 255, 255, 0.55);
+                --text-tertiary: rgba(255, 255, 255, 0.40);
+                --glass-bg: rgba(255, 255, 255, 0.06);
+                --glass-border: rgba(255, 255, 255, 0.12);
+                --glass-shadow: rgba(0, 0, 0, 0.50);
+                --glow: rgba(255, 255, 255, 0.10);
+                --hairline: rgba(255, 255, 255, 0.12);
+                --link: #B9F6CA;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            min-height: 100%;
+            background-color: var(--bg-2);
+            background-image:
+                radial-gradient(520px 300px at 50% -60px, var(--glow), transparent 70%),
+                linear-gradient(to bottom, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body {
+            font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: none;
+            margin: 0;
+            padding: 40px 18px 96px;
+            min-height: 100vh;
+        }
+
+        main { max-width: 680px; margin: 0 auto; }
+
+        .head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 0 8px;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        .updated {
+            margin: 0 0 28px;
+            padding-left: 4px;
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+        }
+
+        .lang {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            flex-shrink: 0;
+        }
+
+        .lang a { color: var(--text-tertiary); }
+        .lang a:hover { color: var(--link); text-decoration: none; }
+        .lang [aria-current="true"] { color: var(--text-primary); }
+        .lang .sep { color: var(--text-tertiary); font-weight: 400; }
+
+        section { margin-bottom: 20px; }
+
+        .eyebrow {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin: 0 0 8px;
+            padding-left: 4px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 18px var(--glass-shadow);
+            padding: 18px 20px;
+        }
+
+        .card p { margin: 0 0 12px; }
+        .card p:last-child { margin-bottom: 0; }
+        .card ul { margin: 0 0 12px; padding-left: 20px; }
+        .card ul:last-child { margin-bottom: 0; }
+        .card li { margin-bottom: 6px; }
+        .card li:last-child { margin-bottom: 0; }
+
+        .card.stack { padding: 0; }
+        .card.stack details { border-bottom: 1px solid var(--hairline); }
+        .card.stack details:last-child { border-bottom: none; }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid var(--text-tertiary);
+            border-bottom: 2px solid var(--text-tertiary);
+            transform: rotate(45deg);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+            margin-right: 2px;
+        }
+        details[open] summary::after { transform: rotate(-135deg); }
+        summary:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: -2px;
+            border-radius: var(--card-radius);
+        }
+
+        .detail-body { padding: 0 20px 18px; }
+        .detail-body p { margin: 0 0 12px; }
+        .detail-body p:last-child { margin-bottom: 0; }
+
+        address { font-style: normal; }
+
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        strong { font-weight: 600; }
+
+        .note {
+            margin: 32px 0 0;
+            padding: 0 4px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="head">
+        <h1>Datenschutzerklärung</h1>
+        <nav class="lang" aria-label="Sprache">
+            <span aria-current="true">DE</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="privacy.html" hreflang="en" lang="en">EN</a>
+        </nav>
+    </div>
+    <p class="updated">Stand: August 2026</p>
+
+    <section>
+        <span class="eyebrow">Verantwortlicher</span>
+        <div class="card">
+            <address>
+                Dennis Bortmes<br>
+                Westendstraße 2<br>
+                83301 Traunreut<br>
+                Deutschland
+            </address>
+            <p style="margin-top:12px">E-Mail: <a href="mailto:contact.bortmes@icloud.com">contact.bortmes@icloud.com</a></p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Geltungsbereich</span>
+        <div class="card">
+            <p>Diese Datenschutzerklärung gilt für die von mir angebotenen iOS-Apps <strong>Sitecase</strong>, <strong>Nifuda</strong> und <strong>Plancase</strong> sowie für diese Seite selbst.</p>
+            <p>Für verlinkte Angebote Dritter sowie für die Darstellung der Apps im App Store ist der jeweilige Anbieter eigenständig verantwortlich.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Grundsatz</span>
+        <div class="card">
+            <p>Ich erhebe über die Apps keine personenbezogenen Daten. Es gibt keine Benutzerkonten, keine Registrierung und keine von mir betriebenen Server, an die Daten übermittelt werden.</p>
+            <p>Konkret findet nicht statt:</p>
+            <ul>
+                <li>Tracking oder Erstellung von Nutzungsprofilen</li>
+                <li>Analyse- oder Statistikdienste</li>
+                <li>Absturzberichte an Dritte</li>
+                <li>Werbung oder Werbenetzwerke</li>
+                <li>Weitergabe oder Verkauf von Daten</li>
+            </ul>
+            <p>Es sind keine SDKs von Drittanbietern eingebunden. Soweit nachfolgend nichts anderes angegeben ist, verbleiben sämtliche Inhalte, die Sie in den Apps anlegen, auf Ihrem Gerät beziehungsweise – sofern Sie es aktivieren – in Ihrer persönlichen iCloud.</p>
+            <p>Eine Ausnahme bildet der Barcode-Scanner in Nifuda, der eine externe Produktdatenbank abfragt. Einzelheiten dazu finden Sie im Abschnitt zu Nifuda.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Angaben zu den einzelnen Apps</span>
+        <div class="card stack">
+            <details id="sitecase">
+                <summary>Sitecase</summary>
+                <div class="detail-body">
+                    <p>Sitecase verarbeitet ausschließlich lokal auf Ihrem Gerät. Eine Synchronisierung über iCloud findet nicht statt.</p>
+                    <p>Die App zeigt HTML-Dateien an, die Sie selbst bereitstellen. Enthalten diese Dateien Verweise auf externe Ressourcen – etwa Schriften, Bilder oder Skripte von fremden Servern –, baut Ihr Gerät beim Anzeigen eine Verbindung zu diesen Servern auf. Dabei wird technisch bedingt Ihre IP-Adresse an den jeweiligen Anbieter übermittelt. Auf diese Inhalte und die dortige Datenverarbeitung habe ich keinen Einfluss.</p>
+                    <p>Speichert eine angezeigte Seite Daten im lokalen Speicher des Browserfensters, verbleiben diese auf Ihrem Gerät und werden mit dem Löschen der App entfernt.</p>
+                </div>
+            </details>
+            <details id="nifuda">
+                <summary>Nifuda</summary>
+                <div class="detail-body">
+                    <p>Ihre Inventardaten werden auf Ihrem Gerät gespeichert. Optional können Sie die Synchronisierung über iCloud aktivieren.</p>
+                    <p>In diesem Fall liegen die Daten in Ihrer privaten iCloud-Datenbank, die an Ihren Apple-Account gebunden ist. Ich habe darauf keinen Zugriff. Die Verarbeitung erfolgt durch Apple nach deren Bedingungen; die Synchronisierung lässt sich jederzeit in den Geräteeinstellungen abschalten.</p>
+                    <p><strong>Barcode-Scanner und Open Food Facts.</strong> Wenn Sie einen Barcode scannen, wird die erfasste Nummer (EAN/GTIN) an die öffentliche Datenbank Open Food Facts übermittelt, um Produktangaben wie Name, Marke, Menge und Produktbild abzurufen. Technisch bedingt wird dabei auch Ihre IP-Adresse an den Anbieter übertragen. Produktbilder werden von dessen Servern geladen.</p>
+                    <p>Diese Übermittlung findet ausschließlich statt, wenn Sie den Scanner aktiv verwenden. Erfassen Sie Artikel manuell, verlässt keine Angabe Ihr Gerät. Es werden keine Angaben zu Ihrem Bestand übermittelt – nur die Nummer des jeweils gescannten Barcodes.</p>
+                    <p>Betreiber ist Open Food Facts, ein Verein französischen Rechts (Loi 1901), 21 rue des Iles, 94100 Saint-Maur-des-Fossés, Frankreich. Die Verarbeitung findet damit innerhalb der Europäischen Union statt; eine Übermittlung in ein Drittland ist damit nicht verbunden. Näheres regelt die <a href="https://world.openfoodfacts.org/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Open Food Facts</a>.</p>
+                    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Abfrage der Bereitstellung einer von Ihnen ausdrücklich angeforderten Funktion dient, hilfsweise Art. 6 Abs. 1 lit. f DSGVO aufgrund meines berechtigten Interesses an einer funktionsfähigen Produkterkennung.</p>
+                </div>
+            </details>
+            <details id="plancase">
+                <summary>Plancase</summary>
+                <div class="detail-body">
+                    <p>Ihre erfassten Abonnements und Verträge werden auf Ihrem Gerät gespeichert. Optional können Sie die Synchronisierung über iCloud aktivieren.</p>
+                    <p>In diesem Fall liegen die Daten in Ihrer privaten iCloud-Datenbank, die an Ihren Apple-Account gebunden ist. Ich habe darauf keinen Zugriff. Die Verarbeitung erfolgt durch Apple nach deren Bedingungen; die Synchronisierung lässt sich jederzeit in den Geräteeinstellungen abschalten.</p>
+                    <p>Erinnerungen an Kündigungsfristen werden ausschließlich lokal auf Ihrem Gerät erzeugt. Es werden keine Push-Nachrichten über externe Server versendet.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Käufe im App Store</span>
+        <div class="card">
+            <p>Käufe und In-App-Käufe werden vollständig über Apple und dessen StoreKit abgewickelt. Die Zahlung erfolgt über Ihren Apple-Account; Zahlungsdaten erhalte ich zu keinem Zeitpunkt.</p>
+            <p>Apple ist für die Verarbeitung im Rahmen des App Store eigenständig verantwortlich. Von Apple erhalte ich lediglich zusammengefasste, nicht personenbezogene Verkaufsauswertungen.</p>
+            <p>Weitere Informationen finden Sie in der <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">Datenschutzrichtlinie von Apple</a>.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Kontaktaufnahme</span>
+        <div class="card">
+            <p>Wenn Sie mich per E-Mail kontaktieren, verarbeite ich die von Ihnen übermittelten Angaben – in der Regel Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht – ausschließlich zur Bearbeitung Ihres Anliegens.</p>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bei Anfragen im Zusammenhang mit einem Kauf, im Übrigen Art. 6 Abs. 1 lit. f DSGVO aufgrund meines berechtigten Interesses an der Beantwortung von Supportanfragen.</p>
+            <p>Die Nachrichten werden gelöscht, sobald das Anliegen abgeschlossen ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Diese Seite</span>
+        <div class="card">
+            <p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. Beim Aufruf werden serverseitig technische Zugriffsdaten wie Ihre IP-Adresse verarbeitet, die zur Auslieferung der Seite erforderlich sind. Ich habe darauf keinen Zugriff.</p>
+            <p>Die Seite setzt keine Cookies, bindet keine Schriften oder Skripte von Dritten ein und verwendet keine Analysewerkzeuge.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Ihre Rechte</span>
+        <div class="card">
+            <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie das Recht, einer Verarbeitung zu widersprechen (Art. 21).</p>
+            <p>Da ich über die Apps keine personenbezogenen Daten erhebe, kann sich ein Auskunftsersuchen praktisch nur auf eine etwaige E-Mail-Korrespondenz beziehen.</p>
+            <p>Daten, die Sie in den Apps angelegt haben, können Sie jederzeit selbst löschen – innerhalb der App oder durch Entfernen der App vom Gerät. Bei aktivierter iCloud-Synchronisierung löschen Sie die Daten zusätzlich über die iCloud-Einstellungen Ihres Geräts.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Nutzung außerhalb der EU</span>
+        <div class="card">
+            <p>Diese Datenschutzerklärung richtet sich nach deutschem Recht und der Datenschutz-Grundverordnung. Die Apps sind weltweit im App Store verfügbar; da über sie keine personenbezogenen Daten erhoben werden, gelten die nachstehenden Zusagen unabhängig von Ihrem Aufenthaltsort.</p>
+            <p>Ich verkaufe keine personenbezogenen Daten und gebe sie auch nicht zu Werbezwecken an Dritte weiter – weder gegen Entgelt noch gegen sonstige Gegenleistung. Es findet kein interessenbasiertes Werbe-Tracking über verschiedene Apps oder Websites hinweg statt.</p>
+            <p>Die Apps sind allgemeine Werkzeuge für Erwachsene und richten sich inhaltlich nicht an Kinder. Sie sind nicht in der Kategorie „Kids“ des App Store gelistet. Da über die Apps keine personenbezogenen Daten erhoben werden, werden auch keine Daten von Kindern verarbeitet.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Beschwerderecht</span>
+        <div class="card">
+            <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die für mich zuständige Behörde ist:</p>
+            <address>
+                Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br>
+                Promenade 18<br>
+                91522 Ansbach<br>
+                Deutschland
+            </address>
+        </div>
+    </section>
+
+    <section>
+        <span class="eyebrow">Änderungen</span>
+        <div class="card">
+            <p>Ich passe diese Datenschutzerklärung an, wenn Änderungen an den Apps oder der Rechtslage dies erforderlich machen. Es gilt jeweils die hier abrufbare Fassung.</p>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Öffnet den passenden App-Abschnitt, wenn die Seite mit Anker aufgerufen wird
+    (function () {
+        function openTarget() {
+            var el = document.getElementById(location.hash.slice(1));
+            if (el && el.tagName === 'DETAILS') {
+                el.open = true;
+                el.scrollIntoView({ block: 'center' });
+            }
+        }
+        if (location.hash) openTarget();
+        window.addEventListener('hashchange', openTarget);
+    })();
+</script>
+</body>
+</html>
